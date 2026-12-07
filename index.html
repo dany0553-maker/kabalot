@@ -2,7 +2,7 @@
 <html lang="he" dir="rtl">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="default">
 <meta name="apple-mobile-web-app-title" content="קבלות">
@@ -23,7 +23,8 @@
     --accent:#8b7563; --accent-dark:#6f5b4b; --text:#3b332d; --muted:#8f847a;
     --danger:#b5574b; --ok:#5f8a6b; --radius:16px;
   }
-  *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+  *{box-sizing:border-box;-webkit-tap-highlight-color:transparent;touch-action:manipulation}
+  html{-webkit-text-size-adjust:100%;text-size-adjust:100%}
   html,body{margin:0;background:var(--bg);color:var(--text);font-family:'Heebo',system-ui,sans-serif;font-size:16px}
   button,input,select,textarea{font-family:inherit;font-size:16px;color:inherit}
   .hidden{display:none!important}
@@ -131,6 +132,11 @@
 </head>
 <body>
 
+<script>
+  /* חסימת זום (צביטה והקשה כפולה) */
+  ["gesturestart","gesturechange","gestureend"].forEach(t=>document.addEventListener(t,e=>e.preventDefault(),{passive:false}));
+  document.addEventListener("touchmove",e=>{ if(e.touches.length>1 || (e.scale && e.scale!==1)) e.preventDefault(); },{passive:false});
+</script>
 <div id="loading" class="loading"><div>טוען…<span class="spin"></span></div></div>
 
 <!-- התחברות -->
