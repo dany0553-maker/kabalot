@@ -24,7 +24,7 @@
     --danger:#b5574b; --ok:#5f8a6b; --radius:16px;
   }
   *{box-sizing:border-box;-webkit-tap-highlight-color:transparent;touch-action:manipulation}
-  html{-webkit-text-size-adjust:100%;text-size-adjust:100%}
+  html,body{-webkit-text-size-adjust:100%;text-size-adjust:100%;touch-action:manipulation;overscroll-behavior:none}
   html,body{margin:0;background:var(--bg);color:var(--text);font-family:'Heebo',system-ui,sans-serif;font-size:16px}
   button,input,select,textarea{font-family:inherit;font-size:16px;color:inherit}
   .hidden{display:none!important}
@@ -135,7 +135,13 @@
 <script>
   /* חסימת זום (צביטה והקשה כפולה) */
   ["gesturestart","gesturechange","gestureend"].forEach(t=>document.addEventListener(t,e=>e.preventDefault(),{passive:false}));
+  document.addEventListener("touchstart",e=>{ if(e.touches.length>1) e.preventDefault(); },{passive:false});
   document.addEventListener("touchmove",e=>{ if(e.touches.length>1 || (e.scale && e.scale!==1)) e.preventDefault(); },{passive:false});
+  let __lastTouch=0;
+  document.addEventListener("touchend",e=>{
+    const n=Date.now(), quick=n-__lastTouch<350; __lastTouch=n;
+    if(quick && !e.target.closest("button,a,input,textarea,select,label,.row,.chip,.cat-btn")) e.preventDefault();
+  },{passive:false});
 </script>
 <div id="loading" class="loading"><div>טוען…<span class="spin"></span></div></div>
 
@@ -269,6 +275,7 @@
 
     <button class="btn" id="sSave">שמירת הגדרות</button>
     <button class="btn ghost" id="logout">התנתקות</button>
+    <div class="hint" style="text-align:center;margin-top:14px">גרסה 3</div>
   </div>
 </div>
 
